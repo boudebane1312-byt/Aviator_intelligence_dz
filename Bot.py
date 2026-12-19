@@ -14,7 +14,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "🚀 مرحباً بك في Aviator Intelligence DZ\n\n"
         "نظام التحليل الإحصائي للعبة Aviator.\n"
-        "اختر الخدمة التي تريدها:",
+        "اختر الخدمة:",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
@@ -23,25 +23,25 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     if query.data == "analysis":
-        text = (
-            "📊 التحليل الإحصائي\n\n"
-            "أدخل معاملات الجولات السابقة بهذا الشكل:\n"
-            "1.25, 2.40, 1.10, 5.60\n\n"
-            "سنحسب المتوسط والتوزيع الإحصائي.\n"
-            "لا يمكن ضمان نتيجة الجولة القادمة."
-        )
+        text = "📊 أرسل معاملات الجولات السابقة مفصولة بفواصل، مثال:\n1.25, 2.40, 1.10, 5.60"
     elif query.data == "guide":
-        text = "📈 لا تراهن بأموال لا تستطيع تحمل خسارتها."
+        text = "📈 النتائج عشوائية. لا توجد استراتيجية تضمن الربح."
     else:
-        text = "🤖 Aviator Intelligence DZ\nبوت للتحليل الإحصائي وليس لضمان التوقعات."
+        text = "🤖 Aviator Intelligence DZ\nتحليل إحصائي فقط."
 
     await query.edit_message_text(text)
 
-def main():
+async def main():
     app = Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(buttons))
-    app.run_polling()
+
+    await app.initialize()
+    await app.start()
+    await app.updater.start_polling()
+
+    await asyncio.Event().wait()
 
 if __name__ == "__main__":
-    main()
+    import asyncio
+    asyncio.run(main())
