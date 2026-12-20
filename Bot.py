@@ -31,17 +31,16 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await query.edit_message_text(text)
 
-async def main():
+def main():
     app = Application.builder().token(TOKEN).build()
+
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(buttons))
 
-    await app.initialize()
-    await app.start()
-    await app.updater.start_polling()
+    print("Aviator Intelligence DZ is running...")
 
-    await asyncio.Event().wait()
+    app.run_polling()
+
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(main())
+    main()
